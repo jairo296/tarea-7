@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Eliminar libro{% endblock %}
+
+{% block content %}
+<h1>¿Eliminar este libro?</h1>
+<dl class="detalle">
+  <dt>Título</dt><dd>{{ libro.titulo }}</dd>
+  <dt>Autor</dt><dd>{{ libro.autor }}</dd>
+  <dt>Género</dt><dd>{{ libro.genero }}</dd>
+  <dt>Estado</dt><dd>{{ libro.estado }}</dd>
+</dl>
+<p class="conteo">Esta acción no se puede deshacer.</p>
+<form method="post" class="form-actions">
+  <button class="btn btn-danger" type="submit">Eliminar libro</button>
+  <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancelar</a>
+</form>
+{% endblock %}

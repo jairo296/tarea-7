@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import campo %}
+{% set titulo_pagina = 'Editar libro' if editando else 'Agregar libro' %}
+{% block title %}{{ titulo_pagina }}{% endblock %}
+
+{% block content %}
+<h1>{{ titulo_pagina }}</h1>
+<form class="libro-form" method="post">
+  {{ campo('titulo', 'Título', libro.titulo) }}
+  {{ campo('autor', 'Autor', libro.autor) }}
+  {{ campo('genero', 'Género', libro.genero) }}
+  <label>Estado de lectura
+    <select name="estado">
+      {% for e in estados %}
+        <option value="{{ e }}" {{ 'selected' if libro.estado == e }}>{{ e }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ 'Guardar cambios' if editando else 'Agregar libro' }}</button>
+    <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

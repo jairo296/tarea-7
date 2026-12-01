@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import tabla_libros %}
+{% block title %}Libros{% endblock %}
+
+{% block content %}
+<h1>Mis libros</h1>
+{% if libros %}
+  {{ tabla_libros(libros) }}
+{% else %}
+  <p class="vacio">Tu biblioteca está vacía. <a href="{{ url_for('agregar') }}">Agrega tu primer libro.</a></p>
+{% endif %}
+{% endblock %}

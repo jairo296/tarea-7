@@ -1,0 +1,32 @@
+{# Componentes reutilizables: se importan con {% from "macros.html" import ... %} #}
+
+{% macro tabla_libros(libros) %}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Título</th><th>Autor</th><th>Género</th><th>Estado</th><th><span class="sr">Acciones</span></th></tr>
+  </thead>
+  <tbody>
+  {% for l in libros %}
+    <tr>
+      <td class="titulo">{{ l.titulo }}</td>
+      <td>{{ l.autor }}</td>
+      <td>{{ l.genero }}</td>
+      <td><span class="estado estado-{{ l.estado|lower }}">{{ l.estado }}</span></td>
+      <td class="acciones">
+        <a class="btn btn-small" href="{{ url_for('editar', libro_id=l.id) }}">Editar</a>
+        <a class="btn btn-small btn-danger" href="{{ url_for('eliminar', libro_id=l.id) }}">Eliminar</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="conteo">{{ libros|length }} libro{{ '' if libros|length == 1 else 's' }}</p>
+{% endmacro %}
+
+{% macro campo(nombre, etiqueta, valor='') %}
+<label>{{ etiqueta }}
+  <input name="{{ nombre }}" value="{{ valor or '' }}" required>
+</label>
+{% endmacro %}

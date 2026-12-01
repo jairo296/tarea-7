@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}No encontrada{% endblock %}
+{% block content %}
+<h1>Página no encontrada</h1>
+<p class="vacio">La dirección no existe. <a href="{{ url_for('index') }}">Volver al listado.</a></p>
+{% endblock %}
